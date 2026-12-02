@@ -32,7 +32,8 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          # Newer runner images only ship the latest patch of each series.
+          ruby-version: "3.3"
           bundler-cache: true
 
       - name: Setup Python
