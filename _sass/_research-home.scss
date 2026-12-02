@@ -219,8 +219,7 @@
 
 // Headline words in <em> get the vermilion-to-amber gradient.
 .hero-copy h1 em,
-.home-section-heading h2 em,
-.home-contact h2 em {
+.home-section-heading h2 em {
   background: linear-gradient(95deg, var(--c1) 8%, var(--amber) 92%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1365,7 +1364,7 @@
   align-items: center;
   gap: 28px;
   margin: 90px 0 80px;
-  padding: 54px 56px;
+  padding: 40px 48px;
   border: 1px solid var(--line);
   border-radius: 28px;
   background:
@@ -1376,17 +1375,9 @@
   width: 14px;
   height: 14px;
   flex-basis: 14px;
-  align-self: flex-start;
-  margin-top: 8px;
-}
-.home-contact h2 {
-  font-size: clamp(38px, 4.4vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  margin: 0;
 }
 .home-contact .home-eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 .home-contact > a {
   display: inline-flex;
@@ -1635,12 +1626,6 @@
   .research-copy h3 {
     font-size: 46px;
   }
-  .home-contact {
-    flex-wrap: wrap;
-  }
-  .home-contact > a {
-    margin-left: 42px;
-  }
 }
 @media (max-width: 760px) {
   .research-home {
@@ -1858,13 +1843,11 @@
     grid-template-columns: 80px 1fr;
   }
   .home-contact {
+    flex-wrap: wrap;
     gap: 18px;
     margin: 60px 0 50px;
-    padding: 34px 26px;
+    padding: 30px 26px;
     border-radius: 22px;
-  }
-  .home-contact h2 {
-    font-size: 38px;
   }
   .home-contact > a {
     margin-left: 0;
