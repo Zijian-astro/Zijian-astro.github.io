@@ -561,7 +561,7 @@
   function playback() {
     const running = !paused && !document.hidden && visible.size > 0;
     motionButton.setAttribute("aria-pressed", String(paused));
-    motionButton.innerHTML = paused ? '<span aria-hidden="true">▷</span> Play motion' : '<span aria-hidden="true">Ⅱ</span> Pause motion';
+    motionButton.textContent = paused ? "Play motion" : "Pause motion";
     scenes.forEach((s) => (s.dataset.playing = String(running && visible.has(s))));
     scenes.forEach((scene) => {
       if (running && visible.has(scene)) return;

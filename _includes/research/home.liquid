@@ -2,75 +2,63 @@
 <a class="home-skip" href="#home-content">Skip to content</a>
 <div class="observatory-home" id="home-content">
   <section class="home-hero" id="hello" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <p class="home-eyebrow"><span class="red-point" aria-hidden="true"></span>{{ home.eyebrow }}</p>
-      <h1 id="home-title">{{ home.headline }}</h1>
-      <p class="hero-lead">{{ home.intro }}</p>
-      <div class="hero-bio">{{ content }}</div>
-      <div class="home-actions">
-        <a class="home-button" href="#research">Explore my research <span aria-hidden="true">↘</span></a>
-        <a class="home-text-link" href="{{ '/assets/pdf/CV_ZijianZhang.pdf' | relative_url }}">Curriculum vitae <span aria-hidden="true">↗</span></a>
-      </div>
+    <div class="hero-field" data-field>
+      <canvas
+        role="img"
+        aria-label="Synthetic deep field of faint galaxies, two bright stars and seven little red dots. Seen through a grism, each source spreads into a horizontal spectrum."
+      ></canvas>
+      <p class="field-note">
+        Synthetic field with seven little red dots
+        <button type="button" data-field-toggle hidden>Look through the grism</button>
+      </p>
     </div>
-    <aside class="hero-portrait" aria-label="About Zijian Zhang">
-      <div class="portrait-frame">
-        <img
-          src="{{ '/assets/img/portrait.jpg' | relative_url }}"
-          width="800"
-          height="800"
-          alt="Portrait of Zijian Zhang on a lake"
-          fetchpriority="high"
-          loading="eager"
-        >
-        <span class="portrait-marker" aria-hidden="true"></span>
-      </div>
-      <div class="portrait-caption">
-        <strong
-          >Zijian Zhang <span lang="zh-CN">{{ home.name_cn }}</span></strong
-        ><span>{{ home.role }}</span>
-      </div>
-      <div class="portrait-socials" aria-label="Academic profiles">
-        <a href="mailto:{{ site.data.socials.email }}">Email <span aria-hidden="true">↗</span></a>
-        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar <span aria-hidden="true">↗</span></a>
-        <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-    </aside>
+    <h1 id="home-title">{{ home.headline }}</h1>
   </section>
 
-  <div class="research-index" aria-label="Research themes">
-    <span class="index-label">Research notebook</span>
-    {% for theme in home.research %}
-      <a class="tone-{{ theme.diagram }}" href="#{{ theme.id }}"
-        ><span>{{ theme.number }}</span>{{ theme.nav -}}
-        <span aria-hidden="true">↘</span></a
-      >
-    {% endfor %}
-    <a class="tone-earlier" href="#{{ home.earlier.id }}"
-      ><span aria-hidden="true">··</span>{{ home.earlier.nav -}}
-      <span aria-hidden="true">↘</span></a
+  <section class="hero-intro" aria-label="About Zijian Zhang">
+    <img
+      class="hero-portrait"
+      src="{{ '/assets/img/portrait.jpg' | relative_url }}"
+      width="800"
+      height="800"
+      alt="Portrait of Zijian Zhang on a lake"
+      fetchpriority="high"
+      loading="eager"
     >
-  </div>
+    <div class="hero-copy">
+      <p class="hero-name">
+        Zijian Zhang <span lang="zh-CN">{{ home.name_cn }}</span>
+      </p>
+      <p class="hero-lead">{{ home.intro }}</p>
+      <div class="hero-bio">{{ content }}</div>
+    </div>
+    <ul class="hero-links">
+      <li><a href="mailto:{{ site.data.socials.email }}">Email</a></li>
+      <li><a href="{{ '/assets/pdf/CV_ZijianZhang.pdf' | relative_url }}">CV (PDF)</a></li>
+      <li><a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a></li>
+      <li><a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a></li>
+      <li><a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a></li>
+    </ul>
+  </section>
 
   {% comment %} Unconfirmed facts are shown as dashed notes locally and never in production. {% endcomment %}
   {% assign show_pending = false %}
   {% if jekyll.environment != 'production' %}{% assign show_pending = true %}{% endif %}
 
   <section id="research" class="home-research" aria-labelledby="research-title">
-    <div class="home-section-heading">
-      <div>
-        <p class="home-eyebrow">Early black holes · from the inside out</p>
-        <h2 id="research-title">{{ home.research_heading }}</h2>
-      </div>
-      <button type="button" class="motion-toggle" hidden aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pause motion</button>
-    </div>
+    <h2 id="research-title">{{ home.research_heading }}</h2>
     <p class="research-intro">{{ home.research_intro }}</p>
+
+    <nav class="research-index" aria-label="Research themes">
+      {% for theme in home.research %}
+        <a class="tone-{{ theme.diagram }}" href="#{{ theme.id }}"
+          ><strong>{{ theme.nav }}</strong> <span>{{ theme.question }}</span></a
+        >
+      {% endfor %}
+    </nav>
+    <button type="button" class="motion-toggle" hidden aria-pressed="false">Pause motion</button>
+
     {% for theme in home.research %}
-      {% if theme.branch %}
-        <div class="research-branch">
-          <span>{{ theme.branch }}</span><span class="branch-rule" aria-hidden="true"></span>
-        </div>
-      {% endif %}
       {% if theme.layout == 'wide' %}
         <article
           class="research-story story-wide story-{{ theme.diagram }} tone-{{ theme.diagram }}"
@@ -78,13 +66,10 @@
           aria-labelledby="title-{{ theme.id }}"
         >
           <div class="research-copy wide-heading">
-            <p class="home-eyebrow">
-              <span>{{ theme.number }}</span>{{ theme.category }}
-            </p>
             <h3 id="title-{{ theme.id }}">{{ theme.title }}</h3>
+            <p class="research-question">{{ theme.question }}</p>
           </div>
           <div class="research-copy wide-text">
-            <p class="research-question">{{ theme.question }}</p>
             <p>{{ theme.description }}</p>
             <p class="research-detail">{{ theme.detail }}</p>
           </div>
@@ -109,16 +94,11 @@
                 <p class="fact-placeholder"><b>To confirm</b> {{ theme.contribution.text }}</p>
               {% endif %}
               {% if theme.links %}
-                <ul class="research-paper-links">
+                <p class="finding-links">
                   {% for link in theme.links %}
-                    <li>
-                      <a href="{{ link.url }}">
-                        {{- link.label }}
-                        <span aria-hidden="true">↗</span></a
-                      >
-                    </li>
+                    <a href="{{ link.url }}">{{ link.label }}</a>
                   {% endfor %}
-                </ul>
+                </p>
               {% endif %}
             </div>
           </div>
@@ -127,9 +107,6 @@
         <article class="research-story story-{{ theme.diagram }} tone-{{ theme.diagram }}" id="{{ theme.id }}" aria-labelledby="title-{{ theme.id }}">
           {% include research/figure.liquid theme=theme %}
           <div class="research-copy">
-            <p class="home-eyebrow">
-              <span>{{ theme.number }}</span>{{ theme.category }}
-            </p>
             <h3 id="title-{{ theme.id }}">{{ theme.title }}</h3>
             <p class="research-question">{{ theme.question }}</p>
             <p>{{ theme.description }}</p>
@@ -137,25 +114,17 @@
               <p class="research-detail">{{ theme.detail }}</p>
             {% endif %}
             {% if theme.findings %}
-              <p class="findings-label" id="findings-{{ theme.id }}">Key results</p>
-              <ol class="research-findings" aria-labelledby="findings-{{ theme.id }}">
+              <ol class="research-findings" aria-label="Papers on this question">
                 {% for finding in theme.findings %}
                   <li>
-                    <p class="finding-meta">
-                      <strong>{{ finding.year }}</strong><span>{{ finding.venue }}</span>
-                    </p>
-                    {% if finding.eprint %}
-                      {% bibliography --group_by none --template finding-paper --query @*[eprint={{ finding.eprint }}] %}
-                    {% endif %}
+                    <span class="finding-year">{{ finding.year }}</span>
                     <div>
+                      {% bibliography --group_by none --template finding-paper --query @*[eprint={{ finding.eprint }}] %}
                       <p class="finding-text">{{ finding.text }}</p>
                       <p class="finding-links">
-                        {% for link in finding.links -%}
-                          <a href="{{ link.url }}">
-                            {{- link.label }}
-                            <span aria-hidden="true">↗</span></a
-                          >
-                        {%- endfor %}
+                        {% for link in finding.links %}
+                          <a href="{{ link.url }}">{{ link.label }}</a>
+                        {% endfor %}
                       </p>
                     </div>
                   </li>
@@ -163,22 +132,12 @@
               </ol>
             {% endif %}
             {% if theme.now %}
-              <p class="research-now"><span>Now</span>{{ theme.now }}</p>
+              <p class="research-now"><strong>Now</strong> {{ theme.now }}</p>
             {% endif %}
             {% if theme.status %}
-              <p class="research-status"><span aria-hidden="true"></span>{{ theme.status }}</p>
-            {% endif %}
-            {% if theme.links %}
-              <ul class="research-paper-links">
-                {% for link in theme.links %}
-                  <li>
-                    <a href="{{ link.url }}">
-                      {{- link.label }}
-                      <span aria-hidden="true">↗</span></a
-                    >
-                  </li>
-                {% endfor %}
-              </ul>
+              <p class="research-now">
+                <strong>{{ theme.status }}</strong>
+              </p>
             {% endif %}
           </div>
         </article>
@@ -186,10 +145,7 @@
     {% endfor %}
 
     {% assign earlier = home.earlier %}
-    <section class="earlier-work tone-earlier" id="{{ earlier.id }}" aria-labelledby="earlier-title">
-      <div class="research-branch">
-        <span>{{ earlier.branch }}</span><span class="branch-rule" aria-hidden="true"></span>
-      </div>
+    <section class="earlier-work" id="{{ earlier.id }}" aria-labelledby="earlier-title">
       <div class="earlier-head">
         <h3 id="earlier-title">{{ earlier.title }}</h3>
         <p>{{ earlier.intro }}</p>
@@ -207,15 +163,12 @@
                   <path d="M4 26c6 0 7-17 10-17 4 0 7 13 17 16l8 1c6 0 7-15 10-15 4 0 7 12 17 15l8 1c6 0 7-13 10-13 4 0 7 10 17 13h2"/>
               {%- endcase -%}
             </svg>
-            <p class="finding-meta">
-              <strong>{{ item.year }}</strong><span>{{ item.venue }}</span>
-            </p>
             <h4>{{ item.title }}</h4>
-            {% if item.eprint %}
-              {% bibliography --group_by none --template finding-paper --query @*[eprint={{ item.eprint }}] %}
-            {% endif %}
             <p>{{ item.text }}</p>
-            <a class="earlier-link" href="{{ item.url }}">Paper <span aria-hidden="true">↗</span></a>
+            {% bibliography --group_by none --template finding-paper --query @*[eprint={{ item.eprint }}] %}
+            <p class="finding-links">
+              <span>{{ item.year }}</span> <a href="{{ item.url }}">Paper</a>
+            </p>
           </li>
         {% endfor %}
       </ol>
@@ -224,13 +177,9 @@
 
   <section id="first-author-papers" class="home-publications" aria-labelledby="papers-title">
     <div class="home-section-heading">
-      <div>
-        <p class="home-eyebrow">{{ home.papers.eyebrow }}</p>
-        <h2 id="papers-title">{{ home.papers.title }}</h2>
-      </div>
-      <a class="home-text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a>
+      <h2 id="papers-title">{{ home.papers.title }}</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications</a>
     </div>
-    <p class="publication-context">{{ home.papers.intro }}</p>
     {% for group in home.papers.groups %}
       <div class="paper-group">
         <h3 class="paper-group-title">{{ group.title }}</h3>
@@ -243,10 +192,9 @@
   </section>
 
   <section id="news" class="home-news" aria-labelledby="news-title">
-    <div>
-      <p class="home-eyebrow">Along the way</p>
-      <h2 id="news-title">Latest <em>updates.</em></h2>
-      <a class="home-text-link" href="{{ '/news/' | relative_url }}">All updates <span aria-hidden="true">↗</span></a>
+    <div class="home-section-heading">
+      <h2 id="news-title">News</h2>
+      <a href="{{ '/news/' | relative_url }}">All news</a>
     </div>
     <ol class="home-timeline">
       {% assign latest_news = site.news | sort: 'date' | reverse %}
@@ -266,13 +214,7 @@
   </section>
 
   <section class="home-contact" aria-labelledby="contact-title">
-    <span class="red-point" aria-hidden="true"></span>
-    <div>
-      <p class="home-eyebrow" id="contact-title">Contact</p>
-    </div>
-    <a href="mailto:{{ site.data.socials.email }}">
-      {{- site.data.socials.email }}
-      <span aria-hidden="true">↗</span></a
-    >
+    <h2 id="contact-title">Contact</h2>
+    <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
   </section>
 </div>

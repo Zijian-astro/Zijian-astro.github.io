@@ -1,32 +1,26 @@
 # Homepage copy. Publication metadata stays in _bibliography/papers.bib.
 # Facts still awaiting confirmation use `confirm:` (or `confirmed: false`). They render as
 # dashed "To confirm" notes in local builds and are omitted from production builds.
-eyebrow: Observational astrophysics
-headline: Tracing black holes through<br><em>light &amp; time.</em>
+# data-disperse: these letters stretch with the hero field (assets/js/home-field.js).
+headline: Tracing black holes<br>through <span data-disperse>light &amp; time</span>
 intro: >-
   I study <strong>black hole growth in the early Universe</strong>, with a focus on
-  <span class="hl">little red dots</span> — their physical nature, their place among active galaxies, and their connection to their hosts.
+  <span class="hl">little red dots</span>: their physical nature, their place among active galaxies, and their connection to their hosts.
 name_cn: 张子键
-role: PhD student · Peking University
-research_heading: One question.<br><em>Time, populations, spectra &amp; space.</em>
+research_heading: What can little red dots tell us about the growth of early black holes?
 research_intro: >-
-  What can little red dots tell us about the growth of early black holes? I follow them through
-  time and across populations, and work on the JWST imaging and slitless spectroscopy behind
-  these measurements.
+  I follow them through time and across populations, and work on the JWST imaging and slitless
+  spectroscopy behind these measurements.
 research:
   - id: little-red-dots
-    number: "01"
     nav: Central engines
-    category: Time-domain astrophysics
-    branch: "I · The nature of little red dots"
-    title: Inside<br><em>little red dots.</em>
+    title: Inside little red dots
     question: What powers these compact red sources?
     description: >-
       I use variability to probe the origin of their light and the gas around their central
       engines. Different timescales give complementary clues to their physical state.
     findings:
       - year: 2025
-        venue: ApJ
         eprint: "2411.02729"
         text: >-
           Multi-epoch JWST imaging of <strong>314 little red dots</strong>: on average they show no
@@ -37,7 +31,6 @@ research:
           - label: Light curves
             url: https://github.com/Zijian-astro/variable_LRD_candidates
       - year: 2025
-        venue: arXiv · under review at Science
         eprint: "2512.05180"
         text: >-
           A quadruply lensed LRD whose images are separated by up to <strong>~130 years</strong> in
@@ -47,7 +40,6 @@ research:
           - label: arXiv
             url: https://arxiv.org/abs/2512.05180
       - year: 2026
-        venue: arXiv · under review at PRL
         eprint: "2606.05281"
         text: >-
           If such pulsations follow a period–luminosity–temperature relation that can be validated
@@ -62,17 +54,14 @@ research:
       Synthetic data. Large sample: only the sample size and the number of candidates follow the paper.
       Lensed LRD: only the ~130-year span between the images does. Not measured variability.
   - id: lrd-populations
-    number: "02"
     nav: Populations
-    category: Spectroscopy & demographics
-    title: Little red dots<br><em>in context.</em>
+    title: Little red dots in context
     question: Where do LRDs fit among growing black holes?
     description: >-
       I compare little red and little blue dots to test how viewing geometry and intrinsic
       physical state shape their appearance. Spectra let us look beyond colour.
     findings:
       - year: 2026
-        venue: ApJ
         eprint: "2506.04350"
         text: >-
           <strong>Five LRDs with only narrow Hα</strong> (≈250 km/s): either dusty, compact star-forming galaxies
@@ -82,7 +71,6 @@ research:
           - label: Paper
             url: https://doi.org/10.3847/1538-4357/ae33c4
       - year: 2026
-        venue: Nature Astronomy
         eprint: "2512.02096"
         text: >-
           Two LRDs at z ≈ 2.9 that are also <strong>bright in X-rays, radio and the mid-infrared</strong>: hybrid
@@ -96,12 +84,9 @@ research:
       Synthetic sources and toy spectra with illustrative proportions; not a survey sample, a selection
       criterion or an evolutionary sequence.
   - id: slitless-spectroscopy
-    number: "03"
     nav: Pixels to spectra
-    category: JWST imaging & slitless spectroscopy
-    branch: "Methods · From JWST data to measurements"
     layout: wide
-    title: From pixels<br><em>to spectra.</em>
+    title: From pixels to spectra
     question: Which galaxy produced this line, and at what redshift?
     description: >-
       Slitless spectroscopy disperses every source in the field at once. It is efficient, but
@@ -125,7 +110,7 @@ research:
         My contribution: NIRCam image reduction, catalogue construction and comparison, the LLM
         line-identification step, and part of the visual inspection.
     links:
-      - label: Fu, Zhang et al. 2026 · submitted to ApJS
+      - label: Fu, Zhang et al. 2026, submitted to ApJS
         url: https://arxiv.org/abs/2610.13920
     diagram: slitless
     caption: >-
@@ -134,14 +119,12 @@ research:
 earlier:
   id: earlier-work
   nav: Earlier work
-  branch: Earlier work · X-ray AGN &amp; gamma-ray bursts
-  title: Before <em>little red dots.</em>
+  title: Before little red dots
   intro: >-
     Before JWST, I used X-ray and gamma-ray observations to study variable accretion,
     obscuration and relativistic jets.
   items:
     - year: 2023
-      venue: ApJ
       title: X-ray-weak quasars
       glyph: recovery
       text: >-
@@ -151,7 +134,6 @@ earlier:
       url: https://doi.org/10.3847/1538-4357/ace7c2
       eprint: "2307.07554"
     - year: 2025
-      venue: ApJ
       title: Extreme X-ray variability
       glyph: flicker
       text: >-
@@ -161,7 +143,6 @@ earlier:
       url: https://doi.org/10.3847/1538-4357/adbb6b
       eprint: "2502.20556"
     - year: 2023
-      venue: RAA
       title: GRB 220408B
       glyph: pulses
       text: >-
@@ -170,11 +151,7 @@ earlier:
       url: https://doi.org/10.1088/1674-4527/acfa59
       eprint: "2302.03215"
 papers:
-  eyebrow: From questions to papers
-  title: First-author <em>papers.</em>
-  intro: >-
-    My first-author papers, grouped by theme. Collaborations are listed on the full
-    publications page.
+  title: First-author papers
   # Selected by arXiv ID, which survives ADS renaming a preprint after journal publication.
   groups:
     - title: Little red dots

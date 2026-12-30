@@ -1,8 +1,6 @@
 <figure class="research-figure">
   <div class="research-scene" data-scene="{{ include.theme.diagram }}">
-    <div class="scene-header">
-      <span>Field note / {{ include.theme.number }}</span><span class="scene-kind" title="{{ include.theme.caption | strip | escape }}">Synthetic</span>
-    </div>
+    <p class="scene-kind" title="{{ include.theme.caption | strip | escape }}">Synthetic data</p>
     {% case include.theme.diagram %}
       {% when 'temporal' -%}
         {%- include research/temporal.liquid %}
@@ -12,6 +10,6 @@
         {%- include research/slitless.liquid %}
     {% endcase %}
   </div>
-  {% comment %} The full caveat stays available to screen readers and as the tooltip on "Synthetic". {% endcomment %}
+  {% comment %} The full caveat stays available to screen readers and as the tooltip on "Synthetic data". {% endcomment %}
   <figcaption class="sr-only">{{ include.theme.caption }}</figcaption>
 </figure>
